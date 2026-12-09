@@ -18,19 +18,41 @@ import "lenis/dist/lenis.css";
       return base * 0.68;
     };
 
+    // Max downward shift (px) for layers that must not run over another element
+    // (data-parallax-stop="<selector>"): the free space between the layer and that element.
+    const limitFor = (el) => {
+      const sel = el.dataset.parallaxStop;
+      const stop = sel ? document.querySelector(sel) : null;
+      if (!stop) return Infinity;
+      const gap = stop.offsetTop - (el.offsetTop + el.offsetHeight);
+      return Math.max(0, gap - 16);
+    };
+
     let speeds = layers.map(speedFor);
+    let limits = layers.map(limitFor);
     const refreshSpeeds = () => {
       speeds = layers.map(speedFor);
+      limits = layers.map(limitFor);
     };
     mqMobile.addEventListener("change", refreshSpeeds);
     window.addEventListener("resize", refreshSpeeds, { passive: true });
+    window.addEventListener("load", refreshSpeeds, { once: true });
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(refreshSpeeds);
+      layers.forEach((el) => {
+        const stop = el.dataset.parallaxStop && document.querySelector(el.dataset.parallaxStop);
+        ro.observe(el);
+        if (stop) ro.observe(stop);
+      });
+    }
 
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, autoRaf: true });
 
     lenis.on("scroll", (e) => {
       const { scroll } = e;
       for (let i = 0; i < layers.length; i++) {
-        layers[i].style.transform = `translate3d(0, ${scroll * speeds[i]}px, 0)`;
+        const shift = Math.min(scroll * speeds[i], limits[i]);
+        layers[i].style.transform = `translate3d(0, ${shift}px, 0)`;
       }
     });
   }
