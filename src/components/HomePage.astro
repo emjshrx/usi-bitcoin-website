@@ -65,7 +65,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
     {showPartners && (
       <div
         id="partner"
-        class="relative z-20 pb-6 pt-2"
+        class="relative z-20 pb-10 pt-2"
         aria-label={partners.sectionTitle}
       >
         <div class="w-full">
@@ -75,7 +75,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                 {Array.from({ length: partnerReps }).map((_, repIdx) => (
                   <>
                     <li class="partner-carousel__item partner-carousel__label" aria-hidden={repIdx > 0 ? "true" : undefined}>
-                      <span class="inline-block rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.25em] text-black">
+                      <span class="inline-block rounded-full bg-white px-4 py-1.5 text-sm font-bold uppercase tracking-[0.25em] text-black">
                         {partners.sectionTitle}
                       </span>
                     </li>
@@ -93,7 +93,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                             <img
                               src={asset(p.logo.trim())}
                               alt={repIdx > 0 ? "" : p.name}
-                              class="h-9 w-32 object-contain brightness-0 invert opacity-80 transition hover:opacity-100"
+                              class="h-7 w-auto max-w-none object-contain brightness-0 invert opacity-80 transition hover:opacity-100"
                               loading="lazy"
                             />
                           </a>
@@ -101,7 +101,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                           <img
                             src={asset(p.logo.trim())}
                             alt={repIdx > 0 ? "" : p.name}
-                            class="h-9 w-32 object-contain brightness-0 invert opacity-80"
+                            class="h-7 w-auto max-w-none object-contain brightness-0 invert opacity-80"
                             loading="lazy"
                           />
                         )
@@ -145,7 +145,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
       display: flex;
       align-items: center;
       width: max-content;
-      gap: 14px;
+      gap: 36px;
       will-change: transform;
       animation: partner-marquee 28s linear infinite;
       padding: 6px 2px;
@@ -156,7 +156,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 6px;
+      padding: 6px 0;
       white-space: nowrap;
     }
 
