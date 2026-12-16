@@ -524,7 +524,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                     </p>
                     <p class="mt-auto min-h-[2.5rem] pt-2 text-xs leading-4 text-ink/55">
                       {(m.role ?? "").split("\n").map((line: string, i: number) => (
-                        <span class:list={["block", i === 0 && (m as { area?: string }).area === "Board" && "font-semibold text-ink/80", i > 0 && "whitespace-nowrap"]}>{line}</span>
+                        <span class:list={["block", i === 0 && "font-semibold text-ink/80", i > 0 && "whitespace-nowrap"]}>{line}</span>
                       ))}
                     </p>
                   </Tag>
