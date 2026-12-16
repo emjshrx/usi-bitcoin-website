@@ -1,6 +1,6 @@
 # Guida di design: bitcoinclub.ch
 
-Versione 1, 16 dicembre 2026. Ricavata dal codice del sito (commit `1968ece` del repo di test), dal brand del club (`docs/reference/brand-palette-inter.png`) e da tre siti di riferimento scelti da Luca.
+Versione 1, 16 dicembre 2026. Ricavata dal codice del sito (commit `a573b14` del repo di test), dal brand del club (`docs/reference/brand-palette-inter.png`) e da tre siti di riferimento scelti da Luca.
 
 **A chi serve.** A chiunque modifichi il sito, persone o agenti AI. Ogni modifica deve rispettare questa guida. Se una richiesta la contraddice, segui la richiesta di Luca e segnala il conflitto in una riga, così la guida si aggiorna.
 
