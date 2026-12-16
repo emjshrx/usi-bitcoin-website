@@ -15,7 +15,7 @@ const { join, hero } = site;
 const heroImages = site.images.hero;
 const showRegisterButton = Boolean(join.joinUrl?.trim());
 const joinBtnClass =
-  "inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl bg-orange-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500";
+  "inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 ---
 
 <section
@@ -43,7 +43,7 @@ const joinBtnClass =
         <h1 class="text-6xl font-medium uppercase leading-none tracking-tight text-white drop-shadow-xl md:text-8xl lg:text-9xl">
           {site.brand.title}
         </h1>
-        <p class="mt-4 text-base font-bold tracking-wide text-orange-300 drop-shadow md:text-lg">
+        <p class="mt-4 text-base font-bold tracking-wide text-brand-light drop-shadow md:text-lg">
           {hero.tagline}
         </p>
         <p class="mt-6 max-w-2xl whitespace-pre-line text-base font-normal leading-relaxed text-white/95 drop-shadow md:mt-8 md:text-lg">
