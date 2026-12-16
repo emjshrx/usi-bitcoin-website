@@ -231,7 +231,11 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
       gap: 1.25rem;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding-bottom: 0.5rem;
+      /* margine interno + margine negativo: lo spazio serve all'effetto hover
+         (card che sale di 2px + ombra) senza che venga tagliato; l'allineamento non cambia */
+      padding: 6px 6px 0.75rem;
+      margin: -6px -6px 0;
+      scroll-padding-inline: 6px;
       scrollbar-width: thin;
       scrollbar-color: rgb(249 115 22 / 0.6) transparent;
     }
