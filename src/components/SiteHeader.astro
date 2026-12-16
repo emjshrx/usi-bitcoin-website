@@ -7,12 +7,11 @@ interface Props {
   site: SiteData;
   lang: "it" | "en";
   showTeam: boolean;
-  showPartners: boolean;
 }
 
 const asset = withBase;
-const { site, lang, showTeam, showPartners } = Astro.props;
-const { brand, chiSiamo, cosaFacciamo, team, partners, join, ui, images } = site;
+const { site, lang, showTeam } = Astro.props;
+const { brand, chiSiamo, cosaFacciamo, team, join, ui, images } = site;
 const flagSrc = asset("images/500px-Flag_of_Switzerland.svg.png");
 const navAria = lang === "en" ? "Page sections" : "Sezioni della pagina";
 const menuAria = lang === "en" ? "Main navigation" : "Navigazione principale";
@@ -90,17 +89,6 @@ const menuCloseLabel = lang === "en" ? "Close menu" : "Chiudi menu";
                 class="nav-inpage block whitespace-nowrap px-2 py-1.5 text-sm font-medium text-ink/70 transition hover:text-ink md:px-2.5"
               >
                 {team.sectionTitle}
-              </a>
-            </li>
-          )}
-          {showPartners && (
-            <li>
-              <a
-                href="#partner"
-                data-nav-target="#partner"
-                class="nav-inpage block whitespace-nowrap px-2 py-1.5 text-sm font-medium text-ink/70 transition hover:text-ink md:px-2.5"
-              >
-                {partners.sectionTitle}
               </a>
             </li>
           )}
@@ -197,17 +185,6 @@ const menuCloseLabel = lang === "en" ? "Close menu" : "Chiudi menu";
               class="nav-inpage block py-3.5 text-base font-medium text-ink/80 transition hover:text-ink"
             >
               {team.sectionTitle}
-            </a>
-          </li>
-        )}
-        {showPartners && (
-          <li class="border-b border-black/10">
-            <a
-              href="#partner"
-              data-nav-target="#partner"
-              class="nav-inpage block py-3.5 text-base font-medium text-ink/80 transition hover:text-ink"
-            >
-              {partners.sectionTitle}
             </a>
           </li>
         )}
