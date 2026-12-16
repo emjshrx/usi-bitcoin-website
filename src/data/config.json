@@ -10,13 +10,13 @@
   "images": {
     "logo": "images/pos_hub_logo.jpeg",
     "hero": {
-      "sky": "images/sky.png",
-      "hillsLake": "images/hills+lake.png"
+      "sky": "images/sky.webp",
+      "hillsLake": "images/hills-lake.webp"
     }
   },
   "report": {
     "url": "/Bitcoin_USI_Club_Annual_Report_2025-2026-2.pdf",
-    "coverImage": "images/placeholders/report.jpeg"
+    "coverImage": "images/placeholders/report.webp"
   },
   "join": {
     "joinUrl": "https://linktr.ee/bitcoinusiclub",
@@ -36,17 +36,17 @@
   },
   "cosaFacciamo": {
     "events": [
-      { "image": "images/placeholders/events.jpeg" },
+      { "image": "images/placeholders/events.webp" },
       { "image": "images/placeholders/event-2.svg" },
-      { "image": "images/placeholders/interview2.jpeg" },
+      { "image": "images/placeholders/interview2.webp" },
       { "image": "images/placeholders/event-4.svg" }
     ]
   },
   "comeFacciamoComunita": {
     "cards": [
-      { "image": "images/placeholders/events.jpeg", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7389324066517577728" },
+      { "image": "images/placeholders/events.webp", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7389324066517577728" },
       { "image": "images/placeholders/event-2.svg", "url": "https://example.com/community/articles" },
-      { "image": "images/placeholders/interview2.jpeg", "url": "https://example.com/community/interviews" },
+      { "image": "images/placeholders/interview2.webp", "url": "https://example.com/community/interviews" },
       { "image": "images/placeholders/event-4.svg", "url": "https://example.com/community/movie-night" }
     ]
   },
@@ -62,7 +62,7 @@
       },
       {
         "url": "https://aqua.net/",
-        "logo": "images/partners/aqua.png"
+        "logo": "images/partners/aqua.webp"
       },
       {
         "url": "https://planb.lugano.ch/",
