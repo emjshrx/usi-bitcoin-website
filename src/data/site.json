@@ -101,17 +101,19 @@
   },
   "team": {
     "sectionTitle": "Team",
-    "intro": "Il nostro Team",
+    "intro": "Il board e i team operativi che portano avanti il club.",
     "members": [
-      { "name": "Luca Agliati", "role": "Presidente" },
-      { "name": "Matteo Nardin", "role": "Vicepresidente" },
-      { "name": "Georgy Karavaev", "role": "Tesoriere & BD/Growth" },
-      { "name": "Vittorio Ricatto", "role": "Manager" },
-      { "name": "Anna Firsenko", "role": "Marketing Team" },
-      { "name": "Valentina Benedini", "role": "Marketing Team" },
-      { "name": "Alessandro Ceretti", "role": "Marketing Team" },
-      { "name": "Emil Joshy", "role": "Educazione & Ricerca" },
-      { "name": "Edoardo Spagnoli", "role": "Educazione & Ricerca" }
+      { "name": "Luca Agliati", "role": "Presidente\nCo-Head Edu", "area": "Board" },
+      { "name": "Matteo Nardin", "role": "Vicepresidente\nCo-Head Mercati", "area": "Board" },
+      { "name": "Georgy Karavaev", "role": "Tesoriere\nCo-Head Marketing", "area": "Board" },
+      { "name": "Vittorio Ricatto", "role": "Manager", "area": "Board" },
+      { "name": "Anna Firsenko", "role": "Co-Head", "area": "Marketing" },
+      { "name": "Emil Joshy", "role": "Co-Head", "area": "Educazione & Ricerca" },
+      { "name": "Edoardo Spagnoli", "role": "", "area": "Educazione & Ricerca" },
+      { "name": "Valentina Benedini", "role": "Co-Head", "area": "Eventi" },
+      { "name": "Alessandro Ceretti", "role": "Co-Head", "area": "Eventi" },
+      { "name": "?", "role": "", "area": "Mercati Finanziari" },
+      { "name": "?", "role": "", "area": "Mercati Finanziari" }
     ]
   },
   "seo": {

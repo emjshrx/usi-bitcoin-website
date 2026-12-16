@@ -77,9 +77,11 @@
       { "photo": "images/team/geka.jpeg", "linkedinUrl": "https://www.linkedin.com/in/georgykaravaev/" },
       { "photo": "images/team/vittorio.jpeg", "linkedinUrl": "https://www.linkedin.com/in/vittorio-ricatto/" },
       { "photo": "images/team/anna.jpeg", "linkedinUrl": "https://www.linkedin.com/in/anna-reart-3010993b1/" },
+      { "photo": "images/team/emil.jpg", "linkedinUrl": "https://www.linkedin.com/in/emil-joshy-1ab610144/" },
+      { "photo": "", "linkedinUrl": "" },
       { "photo": "images/team/valentina.jpg", "linkedinUrl": "https://www.linkedin.com/in/valentinabenedini/" },
       { "photo": "images/team/ale.jpg", "linkedinUrl": "https://www.linkedin.com/in/alessandro-ceretti-37a122383/" },
-      { "photo": "images/team/emil.jpg", "linkedinUrl": "https://www.linkedin.com/in/emil-joshy-1ab610144/" },
+      { "photo": "", "linkedinUrl": "" },
       { "photo": "", "linkedinUrl": "" }
     ]
   }

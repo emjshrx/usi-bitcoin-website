@@ -40,6 +40,14 @@ const showCosaFacciamo = cosaFacciamo.events.length > 0 || Boolean(cosaFacciamo.
 const showComeFacciamoComunita = comeFacciamoComunita.cards.length > 0;
 const showPartners = partners.items.length > 0;
 const showTeam = team.members.length > 0;
+// Raggruppa i membri per "area" (site.json), nell'ordine in cui compaiono.
+const teamGroups = team.members.reduce<{ title: string; members: typeof team.members }[]>((groups, m) => {
+  const title = (m as { area?: string }).area?.trim() ?? "";
+  const group = groups.find((g) => g.title === title);
+  if (group) group.members.push(m);
+  else groups.push({ title, members: [m] });
+  return groups;
+}, []);
 
 // Repeat enough times that the marquee is always "full" even with few partners.
 // Target ~16 items minimum (tuned by eye); clamp to at least 4 repeats.
@@ -186,6 +194,51 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
       .partner-carousel:hover .partner-carousel__track {
         animation-play-state: running;
       }
+    }
+
+    /* Team: ogni team sta su UNA riga. I gruppi piccoli si affiancano;
+       se le card di un team non ci stanno, la riga si scorre di lato.
+       Stessa regola per tutti gli schermi: cambia solo quante card entrano. */
+    .team-groups {
+      container-type: inline-size;
+      --gaps: 2;   /* spazi tra card visibili */
+      --vis: 2.3;  /* card visibili (la parte decimale = card che "spunta") */
+    }
+    @media (min-width: 640px) {
+      .team-groups { --gaps: 3; --vis: 3.4; }
+    }
+    @media (min-width: 768px) {
+      .team-groups { --gaps: 5; --vis: 6; }
+    }
+    .team-group {
+      display: grid;
+      grid-template-columns: subgrid;
+      align-content: start;
+      min-width: 0;
+      grid-column: span var(--s2);
+      border-top: 2px solid rgb(0 0 0 / 0.1);
+      background: linear-gradient(#f97316, #f97316) 0 0 / 48px 2px no-repeat;
+      background-origin: border-box;
+    }
+    @media (min-width: 640px) {
+      .team-group { grid-column: span var(--s3); }
+    }
+    @media (min-width: 768px) {
+      .team-group { grid-column: span var(--s6); }
+    }
+    .team-group__list {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgb(249 115 22 / 0.6) transparent;
+    }
+    .team-group__list > li {
+      flex: 0 0 calc((100cqw - var(--gaps) * 1.25rem) / var(--vis));
+      min-width: 0;
+      scroll-snap-align: start;
     }
   </style>
 
@@ -399,11 +452,20 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
           {team.intro && (
             <p class="mb-12 max-w-2xl text-sm text-ink/55">{team.intro}</p>
           )}
-          <ul class="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-6">
-            {team.members.map((m) => {
+          <div class="team-groups grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 md:grid-cols-6">
+          {teamGroups.map((group) => (
+          <div
+            class="team-group pt-4"
+            style={`--s2:${Math.min(group.members.length, 2)};--s3:${Math.min(group.members.length, 3)};--s6:${Math.min(group.members.length, 6)}`}
+          >
+          {group.title && (
+            <h3 class="col-span-full mb-5 text-sm font-black uppercase tracking-[0.15em] text-ink">{group.title}</h3>
+          )}
+          <ul class="team-group__list col-span-full">
+            {group.members.map((m) => {
               const url = m.linkedinUrl?.trim();
               const Tag = url ? "a" : "div";
-              const cardClass = `flex h-full flex-col items-center rounded-xl border border-ink/10 bg-gray-50 p-5 text-center${
+              const cardClass = `relative flex h-full flex-col items-center rounded-xl border border-ink/10 bg-gray-50 px-3 py-5 text-center${
                 url
                   ? " transition hover:-translate-y-0.5 hover:border-orange-500/40 hover:bg-white hover:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
                   : ""
@@ -422,8 +484,13 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
               return (
                 <li class="h-full">
                   <Tag class={cardClass} {...tagProps}>
+                    {url && (
+                      <svg class="absolute right-3 top-3 h-4 w-4 text-ink/30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+                      </svg>
+                    )}
                     {m.photo?.trim() ? (
-                      <span class="mb-3 inline-flex h-16 w-16 shrink-0 isolate overflow-hidden rounded-lg bg-ink/10">
+                      <span class="mb-3 inline-flex h-20 w-20 shrink-0 isolate overflow-hidden rounded-lg bg-ink/10">
                         <img
                           src={asset(m.photo.trim())}
                           alt=""
@@ -436,22 +503,29 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                       </span>
                     ) : (
                       <div
-                        class="mb-3 flex aspect-square h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-ink/10 text-sm font-bold text-ink/40"
+                        class="mb-3 flex aspect-square h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-ink/10 text-sm font-bold text-ink/40"
                         aria-hidden="true"
                       >
                         {m.name.split(/\s+/).map((w: string) => w[0]).join("").slice(0, 2).toUpperCase()}
                       </div>
                     )}
-                    <p class="text-sm font-bold leading-tight text-ink">
+                    <p class="min-h-[2.5em] text-sm font-bold leading-tight text-ink">
                       <span class="block">{firstName}</span>
                       {lastName && <span class="block">{lastName}</span>}
                     </p>
-                    {m.role && <p class="mt-auto pt-2 text-xs text-ink/55">{m.role}</p>}
+                    <p class="mt-auto min-h-[2.5rem] pt-2 text-xs leading-4 text-ink/55">
+                      {(m.role ?? "").split("\n").map((line: string, i: number) => (
+                        <span class:list={["block", i === 0 && (m as { area?: string }).area === "Board" && "font-semibold text-ink/80", i > 0 && "whitespace-nowrap"]}>{line}</span>
+                      ))}
+                    </p>
                   </Tag>
                 </li>
               );
             })}
           </ul>
+          </div>
+          ))}
+          </div>
         </div>
       </section>
     )}
