@@ -4,14 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Colori del brand Bitcoin USI Club
+        brand: {
+          DEFAULT: "#FB5E12",
+          dark: "#E0500C", // solo per l'effetto hover dei pulsanti
+        },
+        black: "#111111",
+        graphite: "#333333",
         page: "#F2F2F2",
         card: "#FFFFFF",
         accent: "#EBEBEB",
-        ink: "#000000",
+        ink: "#111111",
       },
       fontFamily: {
         sans: [
-          "Montserrat",
+          "Inter",
           "ui-sans-serif",
           "system-ui",
           "sans-serif",

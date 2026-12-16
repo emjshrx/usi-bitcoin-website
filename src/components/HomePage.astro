@@ -61,7 +61,7 @@ const filteredSocialLinks = social.links.filter(
 // Call-to-action buttons at the bottom of the page: "join the community" is the
 // primary action (filled), the others are secondary (outline).
 const primaryBtnClass =
-  "inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl bg-orange-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500";
+  "inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 const outlineBtnClass =
   "inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 const ctaTitleClass = "text-xl font-black tracking-tight text-white md:text-2xl";
@@ -222,7 +222,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
       min-width: 0;
       grid-column: span var(--s2);
       border-top: 2px solid rgb(0 0 0 / 0.1);
-      background: linear-gradient(#f97316, #f97316) 0 0 / 48px 2px no-repeat;
+      background: linear-gradient(#fb5e12, #fb5e12) 0 0 / 48px 2px no-repeat;
       background-origin: border-box;
     }
     @media (min-width: 640px) {
@@ -242,7 +242,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
       margin: -6px -6px 0;
       scroll-padding-inline: 6px;
       scrollbar-width: thin;
-      scrollbar-color: rgb(249 115 22 / 0.6) transparent;
+      scrollbar-color: rgb(251 94 18 / 0.6) transparent;
     }
     .team-group__list > li {
       flex: 0 0 calc((100cqw - var(--gaps) * 1.25rem) / var(--vis));
@@ -279,7 +279,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
 
     <!-- COSA FACCIAMO ────────────────────────────────────────────────── -->
     {showCosaFacciamo && (
-      <section id="cosa-facciamo" class="scroll-mt-24 bg-gray-50 px-4 py-20 md:px-8 md:scroll-mt-28">
+      <section id="cosa-facciamo" class="scroll-mt-24 bg-page px-4 py-20 md:px-8 md:scroll-mt-28">
         <div class="mx-auto max-w-6xl">
           <h2 class="mb-12 text-3xl font-black tracking-tight text-ink md:text-4xl">
             {cosaFacciamo.sectionTitle}
@@ -301,7 +301,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                       loading="lazy"
                     />
                   ) : (
-                    <div class="aspect-video w-full bg-slate-800 flex items-center justify-center" aria-hidden="true">
+                    <div class="aspect-video w-full bg-graphite flex items-center justify-center" aria-hidden="true">
                       <span class="text-white/10 text-5xl font-black">₿</span>
                     </div>
                   )}
@@ -377,7 +377,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                         />
                       ) : (
                         <div
-                          class="flex h-full min-h-[8rem] w-full items-center justify-center bg-slate-800"
+                          class="flex h-full min-h-[8rem] w-full items-center justify-center bg-graphite"
                           aria-hidden="true"
                         >
                           <span class="text-4xl font-black text-white/10">₿</span>
@@ -414,7 +414,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
     {showReport && (
       <section
         id="report"
-        class="scroll-mt-24 bg-gray-50 px-4 py-20 text-ink md:px-8 md:scroll-mt-28"
+        class="scroll-mt-24 bg-page px-4 py-20 text-ink md:px-8 md:scroll-mt-28"
       >
         <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center md:gap-12 lg:gap-14">
           {report.coverImage?.trim() && (
@@ -437,7 +437,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
             )}
             <a
               href={report.url}
-              class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl bg-orange-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+              class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -474,9 +474,9 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
             {group.members.map((m) => {
               const url = m.linkedinUrl?.trim();
               const Tag = url ? "a" : "div";
-              const cardClass = `relative flex h-full flex-col items-center rounded-xl border border-ink/10 bg-gray-50 px-3 py-5 text-center${
+              const cardClass = `relative flex h-full flex-col items-center rounded-xl border border-ink/10 bg-page px-3 py-5 text-center${
                 url
-                  ? " transition hover:-translate-y-0.5 hover:border-orange-500/40 hover:bg-white hover:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+                  ? " transition hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white hover:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   : ""
               }`;
               const tagProps = url
