@@ -58,8 +58,13 @@ const filteredSocialLinks = social.links.filter(
   (link) => !link.label.toLowerCase().includes("youtube") && !link.url?.toLowerCase().includes("youtube")
 );
 
-const joinTeamBtnClass =
+// Call-to-action buttons at the bottom of the page: "join the community" is the
+// primary action (filled), the others are secondary (outline).
+const primaryBtnClass =
   "inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl bg-orange-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500";
+const outlineBtnClass =
+  "inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const ctaTitleClass = "text-xl font-black tracking-tight text-white md:text-2xl";
 
 const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzycgcxzy.png");
 ---
@@ -539,28 +544,28 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
       <section class="px-4 py-16 md:px-8">
         {ctaThreeCol ? (
           <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:max-w-[90rem] md:grid-cols-3 md:gap-x-10 md:gap-y-4">
-            <div class="order-1 flex flex-col gap-4 items-center text-center md:order-none md:items-start md:text-left">
-              <h2 class="text-2xl font-black tracking-tight text-white">{join.title}</h2>
+            <div class="order-1 flex flex-col gap-4 items-center text-center md:order-none md:mt-0 md:items-start md:text-left">
+              <h2 class={ctaTitleClass}>{join.title}</h2>
               {join.description?.trim() && (
-                <p class="text-sm text-white/55">{join.description}</p>
+                <p class="max-w-sm text-sm text-white/55">{join.description}</p>
               )}
             </div>
-            <div class="order-3 flex flex-col items-center gap-4 text-center md:order-none">
-              <h2 class="text-2xl font-black tracking-tight text-white">{joinTeam.sectionTitle}</h2>
+            <div class="order-3 mt-8 flex flex-col items-center gap-4 text-center md:order-none md:mt-0">
+              <h2 class={ctaTitleClass}>{joinTeam.sectionTitle}</h2>
               {joinTeam.description && (
-                <p class="text-sm text-white/55">{joinTeam.description}</p>
+                <p class="max-w-sm text-sm text-white/55">{joinTeam.description}</p>
               )}
             </div>
-            <div class="order-5 flex flex-col gap-4 items-center text-center md:order-none md:items-end md:text-right">
-              <h2 class="text-2xl font-black tracking-tight text-white">{report.sectionTitle}</h2>
+            <div class="order-5 mt-8 flex flex-col gap-4 items-center text-center md:order-none md:mt-0 md:items-end md:text-right">
+              <h2 class={ctaTitleClass}>{report.sectionTitle}</h2>
               {report.description && (
-                <p class="text-sm text-white/55">{report.descriptionShort}</p>
+                <p class="max-w-sm text-sm text-white/55">{report.descriptionShort}</p>
               )}
             </div>
             <div class="order-2 flex justify-center md:justify-start">
               <a
                 href={join.joinUrl!}
-                class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                class={primaryBtnClass}
                 rel="noopener noreferrer"
               >
                 {join.joinButtonLabel}
@@ -569,7 +574,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
             <div class="order-4 flex justify-center">
               <a
                 href={joinTeam.url}
-                class={joinTeamBtnClass}
+                class={outlineBtnClass}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -579,7 +584,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
             <div class="order-6 flex justify-center md:justify-end">
               <a
                 href={report.url}
-                class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                class={outlineBtnClass}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -589,22 +594,22 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
           </div>
         ) : joinAndReportTwoCol ? (
           <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-16 md:gap-y-4">
-            <div class="order-1 flex flex-col gap-4 items-center text-center md:order-none md:items-start md:text-left">
-              <h2 class="text-2xl font-black tracking-tight text-white">{join.title}</h2>
+            <div class="order-1 flex flex-col gap-4 items-center text-center md:order-none md:mt-0 md:items-start md:text-left">
+              <h2 class={ctaTitleClass}>{join.title}</h2>
               {join.description?.trim() && (
-                <p class="text-sm text-white/55">{join.description}</p>
+                <p class="max-w-sm text-sm text-white/55">{join.description}</p>
               )}
             </div>
-            <div class="order-3 flex flex-col gap-4 items-center text-center md:order-none md:items-end md:text-right">
-              <h2 class="text-2xl font-black tracking-tight text-white">{report.sectionTitle}</h2>
+            <div class="order-3 mt-8 flex flex-col gap-4 items-center text-center md:order-none md:mt-0 md:items-end md:text-right">
+              <h2 class={ctaTitleClass}>{report.sectionTitle}</h2>
               {report.description && (
-                <p class="text-sm text-white/55">{report.descriptionShort}</p>
+                <p class="max-w-sm text-sm text-white/55">{report.descriptionShort}</p>
               )}
             </div>
             <div class="order-2 flex justify-center md:justify-start">
               <a
                 href={join.joinUrl!}
-                class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                class={primaryBtnClass}
                 rel="noopener noreferrer"
               >
                 {join.joinButtonLabel}
@@ -613,7 +618,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
             <div class="order-4 flex justify-center md:justify-end">
               <a
                 href={report.url}
-                class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                class={outlineBtnClass}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -625,22 +630,22 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
           <div class="mx-auto grid max-w-6xl gap-12">
             {showJoinBlock && showJoinTeam && !showReport && (
               <div class="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-16 md:gap-y-4">
-                <div class="order-1 flex flex-col gap-4 items-center text-center md:order-none md:items-start md:text-left">
-                  <h2 class="text-2xl font-black tracking-tight text-white">{join.title}</h2>
+                <div class="order-1 flex flex-col gap-4 items-center text-center md:order-none md:mt-0 md:items-start md:text-left">
+                  <h2 class={ctaTitleClass}>{join.title}</h2>
                   {join.description?.trim() && (
-                    <p class="text-sm text-white/55">{join.description}</p>
+                    <p class="max-w-sm text-sm text-white/55">{join.description}</p>
                   )}
                 </div>
-                <div class="order-3 flex flex-col items-center gap-4 text-center md:order-none">
-                  <h2 class="text-2xl font-black tracking-tight text-white">{joinTeam.sectionTitle}</h2>
+                <div class="order-3 mt-8 flex flex-col items-center gap-4 text-center md:order-none md:mt-0">
+                  <h2 class={ctaTitleClass}>{joinTeam.sectionTitle}</h2>
                   {joinTeam.description && (
-                    <p class="text-sm text-white/55">{joinTeam.description}</p>
+                    <p class="max-w-sm text-sm text-white/55">{joinTeam.description}</p>
                   )}
                 </div>
                 <div class="order-2 flex justify-center md:justify-start">
                   <a
                     href={join.joinUrl!}
-                    class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    class={primaryBtnClass}
                     rel="noopener noreferrer"
                   >
                     {join.joinButtonLabel}
@@ -649,7 +654,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                 <div class="order-4 flex justify-center">
                   <a
                     href={joinTeam.url}
-                    class={joinTeamBtnClass}
+                    class={outlineBtnClass}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -660,22 +665,22 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
             )}
             {showJoinTeam && showReport && !showJoinBlock && (
               <div class="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 md:gap-x-16 md:gap-y-4">
-                <div class="order-1 flex flex-col items-center gap-4 text-center md:order-none">
-                  <h2 class="text-2xl font-black tracking-tight text-white">{joinTeam.sectionTitle}</h2>
+                <div class="order-1 flex flex-col items-center gap-4 text-center md:order-none md:mt-0">
+                  <h2 class={ctaTitleClass}>{joinTeam.sectionTitle}</h2>
                   {joinTeam.description && (
-                    <p class="text-sm text-white/55">{joinTeam.description}</p>
+                    <p class="max-w-sm text-sm text-white/55">{joinTeam.description}</p>
                   )}
                 </div>
-                <div class="order-3 flex flex-col gap-4 items-center text-center md:order-none md:items-end md:text-right">
-                  <h2 class="text-2xl font-black tracking-tight text-white">{report.sectionTitle}</h2>
+                <div class="order-3 mt-8 flex flex-col gap-4 items-center text-center md:order-none md:mt-0 md:items-end md:text-right">
+                  <h2 class={ctaTitleClass}>{report.sectionTitle}</h2>
                   {report.description && (
-                    <p class="text-sm text-white/55">{report.descriptionShort}</p>
+                    <p class="max-w-sm text-sm text-white/55">{report.descriptionShort}</p>
                   )}
                 </div>
                 <div class="order-2 flex justify-center">
                   <a
                     href={joinTeam.url}
-                    class={joinTeamBtnClass}
+                    class={outlineBtnClass}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -685,7 +690,7 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
                 <div class="order-4 flex justify-center md:justify-end">
                   <a
                     href={report.url}
-                    class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    class={outlineBtnClass}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -696,13 +701,13 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
             )}
             {showJoinBlock && !showJoinTeam && !showReport && (
               <div class="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
-                <h2 class="text-2xl font-black tracking-tight text-white">{join.title}</h2>
+                <h2 class={ctaTitleClass}>{join.title}</h2>
                 {join.description?.trim() && (
-                  <p class="text-sm text-white/55">{join.description}</p>
+                  <p class="max-w-sm text-sm text-white/55">{join.description}</p>
                 )}
                 <a
                   href={join.joinUrl!}
-                  class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  class={primaryBtnClass}
                   rel="noopener noreferrer"
                 >
                   {join.joinButtonLabel}
@@ -711,13 +716,13 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
             )}
             {showReport && !showJoinBlock && !showJoinTeam && (
               <div class="flex flex-col items-center gap-4 text-center md:items-end md:text-right">
-                <h2 class="text-2xl font-black tracking-tight text-white">{report.sectionTitle}</h2>
+                <h2 class={ctaTitleClass}>{report.sectionTitle}</h2>
                 {report.description && (
-                  <p class="text-sm text-white/55">{report.descriptionShort}</p>
+                  <p class="max-w-sm text-sm text-white/55">{report.descriptionShort}</p>
                 )}
                 <a
                   href={report.url}
-                  class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border-2 border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  class={outlineBtnClass}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -727,13 +732,13 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
             )}
             {showJoinTeam && !showJoinBlock && !showReport && (
               <div class="mx-auto flex max-w-lg flex-col items-center gap-4 text-center">
-                <h2 class="text-2xl font-black tracking-tight text-white">{joinTeam.sectionTitle}</h2>
+                <h2 class={ctaTitleClass}>{joinTeam.sectionTitle}</h2>
                 {joinTeam.description && (
-                  <p class="text-sm text-white/55">{joinTeam.description}</p>
+                  <p class="max-w-sm text-sm text-white/55">{joinTeam.description}</p>
                 )}
                 <a
                   href={joinTeam.url}
-                  class={joinTeamBtnClass}
+                  class={outlineBtnClass}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -747,30 +752,36 @@ const missionWaysBackdropUrl = asset("/images/Gemini_Generated_Image_cxzycgcxzyc
     )}
 
     <!-- FOOTER ─────────────────────────────────────────────────────── -->
-    <footer class="border-t border-white/10 px-4 py-5 md:px-8">
-      <div class="mx-auto flex max-w-6xl flex-row flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <p class="min-w-0 text-xs text-white/30">{ui.copyrightNotice}</p>
-        {(filteredSocialLinks.length > 0 || join.email) && (
-          <div class="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
-            {filteredSocialLinks.length > 0 && (
-              <ul class="flex flex-wrap items-center gap-2" aria-label={social.sectionTitle}>
-                {filteredSocialLinks.map((link) => (
-                  <li>
-                    <SocialIconLink url={link.url} label={link.label} dark={true} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            {join.email && (
-              <a
-                href={`mailto:${join.email}`}
-                class="max-w-[min(100%,14rem)] truncate text-xs font-medium text-white/50 underline underline-offset-2 transition hover:text-white/80 sm:max-w-none sm:whitespace-nowrap"
-              >
-                {join.email}
-              </a>
-            )}
-          </div>
-        )}
+    <footer class="border-t border-white/10 px-4 py-8 md:px-8 md:py-5">
+      <div class="mx-auto flex max-w-6xl flex-col items-center gap-5 text-center md:flex-row md:flex-wrap md:justify-between md:gap-x-6 md:gap-y-2 md:text-left">
+        <p class="order-last min-w-0 text-xs text-white/50 md:order-none">{ui.copyrightNotice}</p>
+        <div class="flex flex-col items-center gap-2 md:flex-row md:flex-wrap md:justify-end md:gap-x-4 md:gap-y-1">
+          {filteredSocialLinks.length > 0 && (
+            <ul class="flex flex-wrap items-center justify-center gap-2" aria-label={social.sectionTitle}>
+              {filteredSocialLinks.map((link) => (
+                <li>
+                  <SocialIconLink url={link.url} label={link.label} dark={true} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {join.email && (
+            <a
+              href={`mailto:${join.email}`}
+              class="mt-2 inline-flex min-h-[44px] items-center text-sm font-medium text-white/70 underline underline-offset-2 transition hover:text-white md:mt-0 md:min-h-0 md:text-xs md:text-white/50 md:hover:text-white/80"
+            >
+              {join.email}
+            </a>
+          )}
+          <a
+            href={en ? asset("") : asset("en/")}
+            hreflang={en ? "it" : "en"}
+            lang={en ? "it" : "en"}
+            class="inline-flex min-h-[44px] items-center text-sm font-medium text-white/70 underline underline-offset-2 transition hover:text-white md:min-h-0 md:text-xs md:text-white/50 md:hover:text-white/80"
+          >
+            {ui.languageSwitchLabel}
+          </a>
+        </div>
       </div>
     </footer>
 

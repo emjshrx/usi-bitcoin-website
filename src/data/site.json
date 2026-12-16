@@ -71,7 +71,7 @@
   },
   "join": {
     "title": "Entra nella community",
-    "description": "Entra nella community",
+    "description": "Resta aggiornato su eventi e attività del club: tutti i nostri canali in un unico link.",
     "joinButtonLabel": "Unisciti"
   },
   "social": {
@@ -87,7 +87,7 @@
   "joinTeam": {
     "sectionTitle": "Candidati come membro del team",
     "description": "Vuoi entrare nel team? Candidati per diventare membro attivo.",
-    "buttonLabel": "Candidati (modulo)"
+    "buttonLabel": "Candidati"
   },
   "partners": {
     "sectionTitle": "Supporters",
