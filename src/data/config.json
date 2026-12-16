@@ -76,7 +76,7 @@
   },
   "team": {
     "members": [
-      { "photo": "images/team/luca.png", "linkedinUrl": "https://www.linkedin.com/in/lucaagliati/" },
+      { "photo": "images/team/luca.jpg", "linkedinUrl": "https://www.linkedin.com/in/lucaagliati/" },
       { "photo": "images/team/matteo.jpeg", "linkedinUrl": "https://www.linkedin.com/in/matteo-nardin04/" },
       { "photo": "images/team/geka.jpeg", "linkedinUrl": "https://www.linkedin.com/in/georgykaravaev/" },
       { "photo": "images/team/vittorio.jpeg", "linkedinUrl": "https://www.linkedin.com/in/vittorio-ricatto/" },
