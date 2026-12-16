@@ -8,6 +8,7 @@ export default {
         brand: {
           DEFAULT: "#FB5E12",
           dark: "#E0500C", // solo per l'effetto hover dei pulsanti
+          light: "#FDA67D", // arancione del brand schiarito, per testo sopra foto
         },
         black: "#111111",
         graphite: "#333333",
