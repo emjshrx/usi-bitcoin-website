@@ -1,7 +1,7 @@
 {
   "hero": {
     "tagline": "Primo Bitcoin University Club in Svizzera · USI · Lugano",
-    "description": "Impara Bitcoin insieme a studenti e professionisti\nattraverso eventi, workshop e networking"
+    "description": "Impara Bitcoin con studenti e professionisti"
   },
   "heroStats": {
     "events": "Eventi",
@@ -113,8 +113,8 @@
       { "name": "Edoardo Spagnoli", "role": "", "area": "Educazione & Ricerca" },
       { "name": "Valentina Benedini", "role": "Co-Head", "area": "Eventi" },
       { "name": "Alessandro Ceretti", "role": "Co-Head", "area": "Eventi" },
-      { "name": "?", "role": "", "area": "Mercati Finanziari" },
-      { "name": "?", "role": "", "area": "Mercati Finanziari" }
+      { "name": "Soon", "role": "", "area": "Mercati Finanziari" },
+      { "name": "Soon", "role": "", "area": "Mercati Finanziari" }
     ]
   },
   "seo": {

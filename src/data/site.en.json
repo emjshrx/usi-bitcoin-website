@@ -1,7 +1,7 @@
 {
   "hero": {
     "tagline": "First Bitcoin University Club in Switzerland · USI · Lugano",
-    "description": "Learn Bitcoin together with students and professionals\nthrough events, workshops and networking"
+    "description": "Learn Bitcoin with students and professionals"
   },
   "heroStats": {
     "events": "Events",
@@ -67,7 +67,7 @@
   },
   "chiSiamo": {
     "title": "Who we are",
-    "body": "Bitcoin USI Club is a group of students united by a passion for Bitcoin and economics. Our goal is to spread knowledge, promote critical thinking, and build a community of students and professional focused on a freer economic future.\n\nAssociation recognised by Università della Svizzera italiana (USI) of Lugano."
+    "body": "Bitcoin USI Club is a group of students united by a passion for Bitcoin and economics. Our goal is to spread knowledge, promote critical thinking, and build a community of students and professionals focused on a freer economic future.\n\nAssociation recognised by Università della Svizzera italiana (USI) of Lugano."
   },
   "join": {
     "title": "Join the community",
@@ -113,8 +113,8 @@
       { "name": "Edoardo Spagnoli", "role": "", "area": "Education & Research" },
       { "name": "Valentina Benedini", "role": "Co-Head", "area": "Events" },
       { "name": "Alessandro Ceretti", "role": "Co-Head", "area": "Events" },
-      { "name": "?", "role": "", "area": "Financial Markets" },
-      { "name": "?", "role": "", "area": "Financial Markets" }
+      { "name": "Soon", "role": "", "area": "Financial Markets" },
+      { "name": "Soon", "role": "", "area": "Financial Markets" }
     ]
   },
   "seo": {
