@@ -1,7 +1,7 @@
 {
   "hero": {
     "tagline": "Primo Bitcoin University Club in Svizzera · USI · Lugano",
-    "description": "Impara Bitcoin con studenti e professionisti"
+    "description": "Learn. Connect. Build."
   },
   "heroStats": {
     "events": "Eventi",
@@ -67,7 +67,7 @@
   },
   "chiSiamo": {
     "title": "Chi siamo",
-    "body": "Bitcoin USI Club è un gruppo di studenti uniti dalla passione per Bitcoin e l'economia. Il nostro obiettivo è diffondere conoscenza, promuovere pensiero critico e costruire una community orientata a un futuro economico più libero.\n\nAssociazione riconosciuta dall'Università della Svizzera Italiana (USI) di Lugano."
+    "body": "Bitcoin USI Club è un gruppo di studenti uniti dalla passione per Bitcoin, l'economia e la finanza digitale. Il nostro obiettivo è diffondere conoscenza, promuovere pensiero critico su come stanno cambiando il denaro e la finanza, e costruire una community orientata a un futuro economico più libero.\n\nAssociazione riconosciuta dall'Università della Svizzera Italiana (USI) di Lugano."
   },
   "join": {
     "title": "Entra nella community",
@@ -109,6 +109,8 @@
       { "name": "Georgy Karavaev", "role": "Tesoriere\nCo-Head Marketing", "area": "Board" },
       { "name": "Vittorio Ricatto", "role": "Manager", "area": "Board" },
       { "name": "Anna Firsenko", "role": "Co-Head", "area": "Marketing" },
+      { "name": "Soon", "role": "", "area": "Marketing" },
+      { "name": "Soon", "role": "", "area": "Marketing" },
       { "name": "Emil Joshy", "role": "Co-Head", "area": "Educazione & Ricerca" },
       { "name": "Edoardo Spagnoli", "role": "", "area": "Educazione & Ricerca" },
       { "name": "Valentina Benedini", "role": "Co-Head", "area": "Eventi" },
