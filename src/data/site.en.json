@@ -31,8 +31,8 @@
         "description": "Conversations with students, professors and guests on campus."
       },
       {
-        "title": "Movie night & debate",
-        "description": "Screenings and open debate."
+        "title": "Workshops",
+        "description": "Hands-on sessions to learn how to use Bitcoin yourself."
       }
     ]
   },
@@ -61,7 +61,7 @@
       {
         "title": "COMING SOON",
         "date": "",
-        "details": "Screenings and open debate."
+        "details": "Hands-on sessions to learn how to use Bitcoin yourself."
       }
     ]
   },

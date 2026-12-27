@@ -31,8 +31,8 @@
         "description": "Conversazioni con studenti, professori e ospiti sul campus."
       },
       {
-        "title": "Serata cinema + dibattito",
-        "description": "Proiezioni e dibattito aperto."
+        "title": "Workshops",
+        "description": "Sessioni pratiche per imparare a usare Bitcoin in prima persona."
       }
     ]
   },
@@ -61,7 +61,7 @@
       {
         "title": "COMING SOON",
         "date": "",
-        "details": "Proiezioni e dibattito aperto."
+        "details": "Sessioni pratiche per imparare a usare Bitcoin in prima persona."
       }
     ]
   },
