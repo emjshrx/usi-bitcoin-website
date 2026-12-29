@@ -34,20 +34,12 @@
   "joinTeam": {
     "url": "https://forms.cloud.microsoft/e/z6tEeBDnZC"
   },
-  "cosaFacciamo": {
-    "events": [
+  "comeFacciamoComunita": {
+    "cards": [
       { "image": "images/placeholders/events.webp" },
       { "image": "images/placeholders/event-2.svg" },
       { "image": "images/placeholders/interview2.webp" },
       { "image": "images/placeholders/event-4.svg" }
-    ]
-  },
-  "comeFacciamoComunita": {
-    "cards": [
-      { "image": "images/placeholders/events.webp", "url": "https://example.com/community/events" },
-      { "image": "images/placeholders/event-2.svg", "url": "https://example.com/community/articles" },
-      { "image": "images/placeholders/interview2.webp", "url": "https://example.com/community/interviews" },
-      { "image": "images/placeholders/event-4.svg", "url": "https://example.com/community/workshops" }
     ]
   },
   "partners": {

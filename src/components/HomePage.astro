@@ -13,12 +13,10 @@ interface Props {
 
 const { site, lang } = Astro.props;
 const asset = withBase;
-const en = lang === "en";
 
 const {
   brand,
   report,
-  cosaFacciamo,
   comeFacciamoComunita,
   chiSiamo,
   join,
@@ -36,7 +34,6 @@ const showJoinTeam = Boolean(joinTeam.url?.trim());
 const joinAndReportTwoCol = showJoinBlock && showReport;
 const showCTASection = showJoinBlock || showReport || showJoinTeam;
 const ctaThreeCol = showJoinBlock && showJoinTeam && showReport;
-const showCosaFacciamo = cosaFacciamo.events.length > 0 || Boolean(cosaFacciamo.intro?.trim());
 const showComeFacciamoComunita = comeFacciamoComunita.cards.length > 0;
 const showPartners = partners.items.length > 0;
 const showTeam = team.members.length > 0;
@@ -297,48 +294,6 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
       </div>
     </section>
 
-    <!-- COSA FACCIAMO ────────────────────────────────────────────────── -->
-    {showCosaFacciamo && (
-      <section id="cosa-facciamo" class="scroll-mt-24 bg-page px-4 py-20 md:px-8 md:scroll-mt-28">
-        <div class="mx-auto max-w-6xl">
-          <h2 class="mb-12 text-3xl font-black tracking-tight text-ink md:text-4xl">
-            {cosaFacciamo.sectionTitle}
-          </h2>
-          {cosaFacciamo.intro && (
-            <p class="mb-10 max-w-2xl text-sm text-ink/60">{cosaFacciamo.intro}</p>
-          )}
-          {cosaFacciamo.events.length > 0 && (
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {cosaFacciamo.events.map((ev) => (
-                <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow-card">
-                  {ev.image?.trim() ? (
-                    <img
-                      src={asset(ev.image.trim())}
-                      alt=""
-                      width="480"
-                      height="270"
-                      class="aspect-video w-full object-cover"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div class="aspect-video w-full bg-graphite flex items-center justify-center" aria-hidden="true">
-                      <span class="text-white/10 text-5xl font-black">₿</span>
-                    </div>
-                  )}
-                  <div class="flex flex-1 flex-col p-5">
-                    <p class="font-bold text-ink">{ev.title}</p>
-                    {ev.description && (
-                      <p class="mt-2 flex-1 text-[0.85rem] leading-relaxed text-ink/70">{ev.description}</p>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-    )}
-
   </div><!-- /light section -->
 
   <!-- ═══ DARK SECTION ════════════════════════════════════════════════════ -->
@@ -360,7 +315,7 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
 
       <!-- Beyond the classroom / Come facciamo comunità ─────────────────── -->
       {showComeFacciamoComunita && (
-        <section class="relative z-[2] px-4 py-16 md:px-8 md:py-24">
+        <section id="cosa-facciamo" class="relative z-[2] scroll-mt-14 px-4 py-16 md:scroll-mt-16 md:px-8 md:py-20">
           <div class="mx-auto max-w-6xl">
             <h2 class="mb-12 text-4xl font-black uppercase leading-tight tracking-tight text-white md:text-6xl">
               <span>{comeFacciamoComunita.sectionTitle.before}</span>
@@ -370,7 +325,7 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
             <div class="grid gap-5 sm:grid-cols-2">
               {comeFacciamoComunita.cards.map((card) => {
                 const cardClass =
-                  "group flex overflow-hidden rounded-xl border border-white/10 bg-white/5 transition hover:border-white/50";
+                  "flex min-h-40 overflow-hidden rounded-xl border border-white/10 bg-white/5";
                 const inner = (
                   <>
                     <div class="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
@@ -379,20 +334,15 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                       </span>
                       {card.date && <p class="mb-2 text-xs text-white/40">{card.date}</p>}
                       {card.details && (
-                        <p class="flex-1 text-[0.9rem] leading-relaxed text-white/65">{card.details}</p>
+                        <p class="text-base leading-relaxed text-white/80">{card.details}</p>
                       )}
-                      <span class="mt-5 text-sm font-bold text-white">
-                        {en ? "Learn More →" : "Scopri →"}
-                      </span>
                     </div>
-                    <div class="relative w-28 shrink-0 sm:w-32 md:w-36">
+                    <div class="relative w-28 shrink-0 sm:w-32 md:w-36 lg:w-48 xl:w-56">
                       {card.image?.trim() ? (
                         <img
                           src={asset(card.image.trim())}
                           alt=""
-                          width="144"
-                          height="192"
-                          class="h-full min-h-[8rem] w-full object-cover"
+                          class="absolute inset-0 h-full w-full object-cover"
                           loading="lazy"
                         />
                       ) : (
@@ -403,26 +353,11 @@ const missionWaysBackdropUrl = asset("/images/community-backdrop.webp");
                           <span class="text-4xl font-black text-white/10">₿</span>
                         </div>
                       )}
-                      <div
-                        class="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/85 via-black/50 to-transparent transition-opacity duration-300 group-hover:opacity-0"
-                        aria-hidden="true"
-                      />
                     </div>
                   </>
                 );
 
-                return card.url?.trim() ? (
-                  <a
-                    href={card.url.trim()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class={cardClass}
-                  >
-                    {inner}
-                  </a>
-                ) : (
-                  <article class={cardClass}>{inner}</article>
-                );
+                return <article class={cardClass}>{inner}</article>;
               })}
             </div>
           </div>
