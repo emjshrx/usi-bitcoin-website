@@ -162,11 +162,13 @@ const ogLocaleAlt = lang === "en" ? "it_IT" : "en_US";
     clip-path: polygon(100% 30%, 100% 100%, 40% 100%);
   }
 
-  /* Grain texture — barely perceptible film-grain overlay */
+  /* Grain texture — barely perceptible film-grain overlay.
+     Starts below the header: Safari on iOS 26 reads the colour of the topmost
+     fixed element to fill the area behind the clock, and must find the header. */
   body::after {
     content: '';
     position: fixed;
-    inset: 0;
+    inset: var(--site-header-height) 0 0 0;
     z-index: 9999;
     pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
